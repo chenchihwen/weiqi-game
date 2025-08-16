@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>围棋对战</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .game-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .game-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .current-player {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .black-turn {
+            color: #333;
+        }
+        
+        .white-turn {
+            color: #666;
+        }
+        
+        canvas {
+            border: 2px solid #8B4513;
+            background-color: #DEB887;
+            cursor: crosshair;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .reset-btn {
+            background-color: #f44336;
+        }
+        
+        .reset-btn:hover {
+            background-color: #da190b;
+        }
+        
+        .game-status {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .stats-container {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .stats-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            min-width: 120px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #555;
+            margin-right: 8px;
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            min-width: 20px;
+            text-align: center;
+            background-color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-info">
+            <h1>围棋对战</h1>
+            <div class="current-player" id="currentPlayer">当前玩家: 黑棋</div>
+            <div class="game-status" id="gameStatus">点击棋盘下棋</div>
+            
+            <!-- 统计信息 -->
+            <div class="stats-container">
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-label">黑棋在盘:</span>
+                        <span class="stat-value" id="blackOnBoard">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">白棋在盘:</span>
+                        <span class="stat-value" id="whiteOnBoard">0</span>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-label">黑棋被吃:</span>
+                        <span class="stat-value" id="blackCaptured">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">白棋被吃:</span>
+                        <span class="stat-value" id="whiteCaptured">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        
+        <div class="controls">
+            <button onclick="resetGame()" class="reset-btn">重新开始</button>
+            <button onclick="undoMove()">悔棋</button>
+        </div>
+    </div>
+
+    <script src="weiqi.js"></script>
+</body>
+</html>
